@@ -8,12 +8,11 @@ public class CoinInteract : MonoBehaviour
     public bool isTrapped;
     public GameObject player;
     public int coinScore = 0;
-    public GameObject floor;
-  //  public TMP_Text scoreText;
+    public PlayerMovement2 playerMovement2;
+    //  public TMP_Text scoreText;
 
     public void OnTriggerEnter(Collider other)
     {
-
         if (other.gameObject.CompareTag("Coin"))
         {
             coinScore += 10;
@@ -23,36 +22,33 @@ public class CoinInteract : MonoBehaviour
         }
         else
         {
+            player.gameObject.GetComponent<PlayerMovement2>().playerHealth -= 50;
+
+
             Debug.Log("no points!");
             Destroy(gameObject);
 
-        }        
-    }
-
-
-   
-
-
-    void PlayerDeath()
-    {
-
-        //if (player.gameObject.GetComponent<PlayerMovement>().playerHealth <= 0)
-        {
-           
-            Debug.Log("you died haha");
-
-
-
-
-
-
         }
+        if (player.gameObject.GetComponent<PlayerMovement2>().playerHealth <= 0)
+        {
 
+            Debug.Log("you died haha!");
+        }
+        else
+        {
+        }
     }
 }
 
 
 
-   
+
+
+
+
+
+
+
+
 
 
