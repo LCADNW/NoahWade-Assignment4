@@ -7,7 +7,7 @@ public class PlayerMovement2 : MonoBehaviour
 
     public float currentSpeed = 4;
     Rigidbody rb;
-
+    public int playerHealth = 100;
     private void Start()
     {
         rb = GetComponent<Rigidbody>();

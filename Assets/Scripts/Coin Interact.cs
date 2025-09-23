@@ -2,57 +2,42 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 public class CoinInteract : MonoBehaviour
 {
     public bool isPlayer;
     public bool isTrapped;
     public GameObject player;
-    public int coinScore = 0;
-    public GameObject floor;
-  //  public TMP_Text scoreText;
+    public int coinValue = 10;
+    public PlayerMovement2 playerMovement2;
+    //  public TMP_Text scoreText;
 
     public void OnTriggerEnter(Collider other)
     {
-
-        if (other.gameObject.CompareTag("Coin"))
+        if (other.gameObject.CompareTag("Player"))
         {
-            coinScore += 10;
+            coinValue += 10;
             Destroy(gameObject);
             Debug.Log("added score!");
 
         }
         else
         {
+            player.gameObject.GetComponent<PlayerMovement2>().playerHealth -= 20;
+
+
             Debug.Log("no points!");
             Destroy(gameObject);
 
-        }        
-    }
-
-
-   
-
-
-    void PlayerDeath()
-    {
-
-        //if (player.gameObject.GetComponent<PlayerMovement>().playerHealth <= 0)
-        {
-           
-            Debug.Log("you died haha");
-
-
-
-
-
-
         }
-
+        if (player.gameObject.GetComponent<PlayerMovement2>().playerHealth <= 0)
+        {
+            SceneManager.LoadScene("RestartScene");
+            Debug.Log("you died haha!");
+        }
+        else
+        {
+            
+        }
     }
 }
-
-
-
-   
-
-
